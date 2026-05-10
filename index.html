@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Sales - Eng. Ari Namadi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active { border-bottom: 3px solid #059669; color: #059669; font-weight: bold; }
+        .qr-placeholder { background: repeating-conic-gradient(#eee 0% 25%, #fff 0% 50%) 50% / 20px 20px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-md mx-auto bg-white min-h-screen pb-24 shadow-2xl relative">
+        
+        <!-- Header -->
+        <div class="bg-emerald-800 p-6 rounded-b-3xl text-white">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold">Gestor de IA 🇦🇴</h1>
+                <span id="conn-status" class="bg-red-500 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Desconectado</span>
+            </div>
+        </div>
+
+        <!-- Menu Superior -->
+        <div class="flex border-b text-center text-xs font-bold text-gray-500 bg-white sticky top-0 z-10">
+            <button onclick="openTab('vinculo')" id="btn-vinculo" class="tab-btn flex-1 py-4 active">VINCULAR Nº</button>
+            <button onclick="openTab('cerebro')" id="btn-cerebro" class="tab-btn flex-1 py-4">CÉREBRO IA</button>
+            <button onclick="openTab('grupos')" id="btn-grupos" class="tab-btn flex-1 py-4">GRUPOS</button>
+        </div>
+
+        <!-- ABA 1: VÍNCULO (QR CODE) -->
+        <div id="vinculo" class="tab-content active p-6 text-center">
+            <h2 class="text-lg font-bold text-gray-700 mb-4">Conectar meu WhatsApp</h2>
+            <p class="text-sm text-gray-500 mb-6">Escaneie o QR Code abaixo com o seu WhatsApp para dar acesso aos grupos e chats.</p>
+            
+            <div id="qr-box" class="qr-placeholder w-64 h-64 mx-auto rounded-xl border-4 border-white shadow-inner flex items-center justify-center mb-6">
+                <button onclick="gerarQR()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-sm">GERAR QR CODE</button>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-xl text-left">
+                <p class="text-xs text-blue-700 font-bold mb-1">ℹ️ Como conectar:</p>
+                <ol class="text-[11px] text-blue-600 list-decimal ml-4">
+                    <li>Abra o WhatsApp no seu telemóvel.</li>
+                    <li>Vá em Aparelhos Conectados > Conectar um aparelho.</li>
+                    <li>Aponte a câmera para este ecrã.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ABA 2: CÉREBRO (INTELIGÊNCIA HUMANA) -->
+        <div id="cerebro" class="tab-content p-6 space-y-6">
+            <section>
+                <h2 class="font-bold text-gray-700 mb-2">Instruções de Diálogo</h2>
+                <textarea class="w-full p-4 border rounded-2xl h-40 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" 
+                placeholder="Ex: Você é um consultor de vendas sénior. Se o cliente achar caro, explique a qualidade. Se ele pedir desconto, ofereça um brinde em vez de baixar o preço em Kwanzas. Fale de forma amigável mas profissional."></textarea>
+            </section>
+
+            <div class="p-4 bg-gray-50 rounded-xl border-l-4 border-emerald-500">
+                <h3 class="text-xs font-bold text-gray-600 uppercase mb-2">Capacidades Ativas:</h3>
+                <ul class="text-xs space-y-2 text-gray-500">
+                    <li><i class="fas fa-check text-emerald-500 mr-2"></i> Interpretação de áudio e texto</li>
+                    <li><i class="fas fa-check text-emerald-500 mr-2"></i> Sugestão de produtos complementares</li>
+                    <li><i class="fas fa-check text-emerald-500 mr-2"></i> Cálculo automático de troco em Kz</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ABA 3: GRUPOS -->
+        <div id="grupos" class="tab-content p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-bold text-gray-700">Meus Grupos de Vendas</h2>
+                <button class="text-emerald-600 text-xs font-bold">Atualizar Lista</button>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="p-4 border rounded-xl flex items-center justify-between bg-white shadow-sm">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 mr-3">🇦🇴</div>
+                        <div>
+                            <p class="text-sm font-bold">Vendas Luanda Sul</p>
+                            <p class="text-[10px] text-gray-400">Status: Agente Ativo</p>
+                        </div>
+                    </div>
+                    <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão Flutuante de Ativação -->
+        <div class="fixed bottom-24 left-0 right-0 px-6 max-w-md mx-auto">
+            <button onclick="ligarIA()" id="btn-power" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-2xl transition-all active:scale-95">
+                LIGAR AGENTE INTELIGENTE
+            </button>
+        </div>
+
+        <!-- Nav Inferior -->
+        <nav class="fixed bottom-0 max-w-md w-full bg-white border-t flex justify-around p-4 text-gray-400">
+            <button onclick="openTab('vinculo')"><i class="fas fa-qrcode text-xl"></i></button>
+            <button onclick="openTab('cerebro')"><i class="fas fa-brain text-xl"></i></button>
+            <button onclick="openTab('grupos')"><i class="fas fa-users text-xl"></i></button>
+            <button onclick="alert('Histórico de conversas humanas em breve.')"><i class="fas fa-comments text-xl"></i></button>
+        </nav>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            document.getElementById('btn-' + tabName).classList.add('active');
+        }
+
+        function gerarQR() {
+            const box = document.getElementById('qr-box');
+            box.innerHTML = '<div class="text-center p-4"><i class="fas fa-sync-alt fa-spin text-3xl text-emerald-600 mb-2"></i><p class="text-xs font-bold">CONECTANDO À API...</p></div>';
+            
+            setTimeout(() => {
+                box.innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AriNamadiIA" class="w-48 h-48 mx-auto" alt="QR Code">';
+                alert("QR Code gerado! Escaneie agora para ligar o seu número ao sistema.");
+            }, 1500);
+        }
+
+        function ligarIA() {
+            const btn = document.getElementById('btn-power');
+            const status = document.getElementById('conn-status');
+            
+            btn.innerHTML = "💡 AGENTE ESTÁ PENSANDO...";
+            btn.classList.replace('bg-emerald-600', 'bg-blue-600');
+            
+            setTimeout(() => {
+                status.innerHTML = "ONLINE & VENDENDO";
+                status.classList.replace('bg-red-500', 'bg-emerald-500');
+                btn.innerHTML = "DESLIGAR AGENTE (IA ATIVA)";
+                btn.classList.replace('bg-blue-600', 'bg-red-600');
+                alert("A IA agora tem acesso aos seus grupos e começará a dialogar fluentemente com os clientes em Angola!");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
